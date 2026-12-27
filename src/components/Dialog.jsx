@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 
 export default function Dialog({ title, onClose, children, footer }) {
   const panelRef = useRef(null)
+  const openerRef = useRef(null)
 
   useEffect(() => {
     function onKey(event) {
@@ -17,19 +18,19 @@ export default function Dialog({ title, onClose, children, footer }) {
   }, [onClose])
 
   useEffect(() => {
-    const previousFocus = document.activeElement
+    openerRef.current = document.activeElement
     const first = panelRef.current && panelRef.current.querySelector('input, select, button')
     if (first) first.focus()
 
     return () => {
-      if (previousFocus && typeof previousFocus.focus === 'function') {
-        previousFocus.focus()
+      if (openerRef.current && typeof openerRef.current.focus === 'function') {
+        openerRef.current.focus()
       }
     }
   }, [])
 
   return (
-    <div className="dialog-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="dialog-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="dialog" role="dialog" aria-modal="true" aria-label={title} ref={panelRef}>
         <div className="dialog__head">
           <h3 className="dialog__title">{title}</h3>
