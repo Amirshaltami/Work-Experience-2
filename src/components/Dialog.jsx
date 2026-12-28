@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 
 export default function Dialog({ title, onClose, children, footer }) {
   const panelRef = useRef(null)
+  const openerRef = useRef(null)
 
   useEffect(() => {
     function onKey(event) {
@@ -17,8 +18,15 @@ export default function Dialog({ title, onClose, children, footer }) {
   }, [onClose])
 
   useEffect(() => {
+    openerRef.current = document.activeElement
     const first = panelRef.current && panelRef.current.querySelector('input, select, button')
     if (first) first.focus()
+
+    return () => {
+      if (openerRef.current && typeof openerRef.current.focus === 'function') {
+        openerRef.current.focus()
+      }
+    }
   }, [])
 
   return (
