@@ -117,7 +117,15 @@ export default function CustomersPage() {
         )}
       </div>
 
-      {editing && <PlanEditorDialog customer={editing} api={api} onClose={() => setEditing(null)} />}
+      {editing && (
+        <PlanEditorDialog
+          customer={editing}
+          api={api}
+          // Swap in the updated customer row so the new plan appears without a refresh.
+          onSaved={(updated) => setRows((prev) => prev.map((row) => (row.id === updated.id ? updated : row)))}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </div>
   )
 }
