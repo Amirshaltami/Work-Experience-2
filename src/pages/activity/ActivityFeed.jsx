@@ -1,10 +1,11 @@
 ﻿import React, { useEffect, useMemo, useState } from 'react'
 import EventRow from './EventRow'
 import EmptyState from '../../components/EmptyState'
+import { TableSkeleton } from '../../components/Skeleton'
 
 const SEARCH_DELAY_MS = 250
 
-export default function ActivityFeed({ events, compact, total, filterBarExtras }) {
+export default function ActivityFeed({ events, compact, total, filterBarExtras, loading }) {
   const [query, setQuery] = useState('')
   const [appliedQuery, setAppliedQuery] = useState('')
 
@@ -33,13 +34,16 @@ export default function ActivityFeed({ events, compact, total, filterBarExtras }
           placeholder="Search by person, customer or message"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          disabled={loading}
           aria-label="Search activity"
         />
         {filterBarExtras}
       </div>
 
       <div className="card">
-        {filtered.length === 0 ? (
+        {loading ? (
+          <TableSkeleton rows={12} columns={3} />
+        ) : filtered.length === 0 ? (
           <EmptyState title="No matching events" body={`Nothing in the last ${total} events matches your filters.`} />
         ) : (
           <div className={`feed ${compact ? 'feed--compact' : ''}`}>

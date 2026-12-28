@@ -1,7 +1,6 @@
 ﻿import React, { useEffect, useMemo, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
-import { TableSkeleton } from '../components/Skeleton'
 import ActivityFeed from './activity/ActivityFeed'
 import { EVENT_TYPES } from './activity/eventTypes'
 import { formatNumber } from '../utils/format'
@@ -92,30 +91,13 @@ export default function ActivityPage() {
         ))}
       </div>
 
-      {loading ? (
-        <>
-          <div className="filters">
-            <input
-              type="search"
-              className="input input--search"
-              placeholder="Search by person, customer or message"
-              disabled
-              aria-label="Search activity"
-            />
-            {chips}
-          </div>
-          <div className="card">
-            <TableSkeleton rows={12} columns={3} />
-          </div>
-        </>
-      ) : (
-        <ActivityFeed
-          events={eventsByType}
-          compact={density === 'compact'}
-          total={events.length}
-          filterBarExtras={chips}
-        />
-      )}
+      <ActivityFeed
+        events={eventsByType}
+        compact={density === 'compact'}
+        total={events.length}
+        filterBarExtras={chips}
+        loading={loading}
+      />
     </div>
   )
 }
